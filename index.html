@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TINTO CAFE | كل كوفي يقدّم قهوة مختصة... لكن Tinto له حكاية مختلفة</title>
+    <meta name="description" content="Tinto Cafe - قهوة مختصة بهوية فريدة. كل كوفي يقدّم قهوة مختصة... لكن Tinto له حكاية مختلفة. تصفح المنيو، أوقات العمل، وموقعنا في سلطنة عُمان.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Cormorant Garamond (شبيه خط الشعار), Amiri, IBM Plex Sans Arabic, Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        tinto: {
+                            dark: '#120E0C',      /* أسود ليلي مستوحى من خلفية الشعار الخارجي */
+                            espresso: '#231A15',  /* بني إسبرسو داكن */
+                            roast: '#382921',     /* بني محمص متوسط */
+                            sand: '#C3B496',      /* اللون الرملي الأساسي للمنيو */
+                            sandLight: '#D8CCB4', /* رملي فاتح */
+                            gold: '#E6D5B8',      /* وهج الإضاءة الخلفية للشعار */
+                            cream: '#F8F5F0',     /* عاجي مريح للعين */
+                        }
+                    },
+                    fontFamily: {
+                        arabic: ['"IBM Plex Sans Arabic"', 'sans-serif'],
+                        serifAr: ['"Amiri"', 'serif'],
+                        serifEn: ['"Cormorant Garamond"', 'serif'],
+                        sansEn: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    animation: {
+                        'fade-up': 'fadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+                        'glow-pulse': 'glowPulse 4s ease-in-out infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        fadeUp: {
+                            '0%': { opacity: '0', transform: 'translateY(24px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        glowPulse: {
+                            '0%, 100%': { textShadow: '0 0 20px rgba(230, 213, 184, 0.35)' },
+                            '50%': { textShadow: '0 0 38px rgba(230, 213, 184, 0.75)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-8px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* تخصيص شريط التمرير والتأثيرات البصرية الفاخرة */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #120E0C;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #C3B496;
+            border-radius: 9999px;
+        }
+        .logo-glow {
+            filter: drop-shadow(0 0 14px rgba(230, 213, 184, 0.45));
+        }
+        .glass-dark {
+            background: rgba(18, 14, 12, 0.85);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+        }
+        .menu-dot-leader {
+            background-image: radial-gradient(circle, rgba(35, 26, 21, 0.25) 1px, transparent 1.5px);
+            background-position: bottom;
+            background-size: 8px 2px;
+            background-repeat: repeat-x;
+        }
+        /* إخفاء شريط التمرير الأفقي للتبويبات في الجوال */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-tinto-cream text-tinto-espresso font-arabic antialiased selection:bg-tinto-sand selection:text-tinto-dark pb-20 md:pb-0">
+
+    <!-- ==================== 1. شريط التنقل العلوي (Navbar) ==================== -->
+    <header id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-500 py-4 px-4 sm:px-8">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            
+            <!-- الشعار المرسوم بدقة مطابقة لهوية Tinto Cafe -->
+            <a href="#hero" class="flex items-center gap-3 group focus:outline-none">
+                <!-- أيقونة حبة البن المزدوجة المستوحاة من الشعار الخارجي -->
+                <div class="w-11 h-11 rounded-2xl bg-tinto-espresso border border-tinto-gold/40 flex items-center justify-center logo-glow group-hover:scale-105 transition-transform duration-300">
+                    <svg viewBox="0 0 64 64" class="w-7 h-7 fill-none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M26 12C15 16 11 30 16 42C20 51 29 54 33 52C26 45 24 34 29 24C32 18 30 13 26 12Z" fill="#E6D5B8"/>
+                        <path d="M39 11C49 16 53 31 47 43C43 51 35 54 31 52C38 44 39 33 34 23C31 17 34 12 39 11Z" fill="#C3B496"/>
+                        <path d="M31 15C27 25 36 37 32 50" stroke="#120E0C" stroke-width="2.2" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <div class="flex flex-col text-left" dir="ltr">
+                    <span class="font-serifEn text-2xl sm:text-3xl font-bold tracking-[0.18em] text-tinto-gold leading-none">TINTO</span>
+                    <span class="font-sansEn text-[10px] tracking-[0.42em] text-tinto-sand uppercase mt-1 pl-0.5">CAFE</span>
+                </div>
+            </a>
+
+            <!-- روابط التنقل (سطح المكتب) -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-tinto-cream/90">
+                <a href="#hero" class="hover:text-tinto-gold transition-colors" data-i18n="nav_home">الرئيسية</a>
+                <a href="#featured" class="hover:text-tinto-gold transition-colors" data-i18n="nav_featured">المختارات</a>
+                <a href="#menu" class="hover:text-tinto-gold transition-colors" data-i18n="nav_menu">المنيو</a>
+                <a href="#story" class="hover:text-tinto-gold transition-colors" data-i18n="nav_story">حكاية Tinto</a>
+                <a href="#gallery" class="hover:text-tinto-gold transition-colors" data-i18n="nav_gallery">الأجواء</a>
+                <a href="#contact" class="hover:text-tinto-gold transition-colors" data-i18n="nav_contact">الموقع والتواصل</a>
+            </nav>
+
+            <!-- أزرار التحكم السريع -->
+            <div class="flex items-center gap-2.5 sm:gap-3">
+                <!-- زر تبديل اللغة -->
+                <button id="langToggle" onclick="toggleLanguage()" class="px-3.5 py-2 rounded-full border border-tinto-sand/40 text-tinto-gold text-xs font-semibold hover:bg-tinto-sand hover:text-tinto-dark transition-all duration-300">
+                    EN
+                </button>
+                <!-- زر اتصال سريع -->
+                <a href="tel:+96877657798" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-tinto-sand text-tinto-dark text-xs font-bold hover:bg-tinto-gold transition-all shadow-lg">
+                    <i class="fa-solid fa-phone text-[11px]"></i>
+                    <span dir="ltr">+968 77657798</span>
+                </a>
+                <!-- زر القائمة للجوال -->
+                <button id="mobileMenuBtn" onclick="toggleMobileDrawer()" aria-label="القائمة" class="md:hidden w-10 h-10 rounded-full border border-tinto-sand/40 text-tinto-gold flex items-center justify-center hover:bg-tinto-sand/20">
+                    <i class="fa-solid fa-bars text-base"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- القائمة المنسدلة للجوال -->
+        <div id="mobileDrawer" class="hidden md:hidden mt-4 rounded-3xl glass-dark border border-tinto-sand/20 p-6 text-center space-y-4 shadow-2xl">
+            <a href="#hero" onclick="toggleMobileDrawer()" class="block py-2 text-tinto-cream hover:text-tinto-gold font-medium" data-i18n="nav_home">الرئيسية</a>
+            <a href="#featured" onclick="toggleMobileDrawer()" class="block py-2 text-tinto-cream hover:text-tinto-gold font-medium" data-i18n="nav_featured">المختارات</a>
+            <a href="#menu" onclick="toggleMobileDrawer()" class="block py-2 text-tinto-cream hover:text-tinto-gold font-medium" data-i18n="nav_menu">المنيو</a>
+            <a href="#story" onclick="toggleMobileDrawer()" class="block py-2 text-tinto-cream hover:text-tinto-gold font-medium" data-i18n="nav_story">حكاية Tinto</a>
+            <a href="#gallery" onclick="toggleMobileDrawer()" class="block py-2 text-tinto-cream hover:text-tinto-gold font-medium" data-i18n="nav_gallery">الأجواء</a>
+            <a href="#contact" onclick="toggleMobileDrawer()" class="block py-2 text-tinto-cream hover:text-tinto-gold font-medium" data-i18n="nav_contact">الموقع والتواصل</a>
+        </div>
+    </header>
+
+    <!-- ==================== 2. القسم الرئيسي (HERO SECTION) ==================== -->
+    <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden bg-tinto-dark pt-24 pb-16 px-4 sm:px-8">
+        <!-- خلفية تصويرية سينمائية عالية الجودة -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=2000&q=85" 
+                 alt="Tinto Cafe Specialty Coffee" 
+                 onerror="this.src='https://placehold.co/1920x1080/120E0C/C3B496?text=TINTO+CAFE'"
+                 class="w-full h-full object-cover object-center opacity-40 scale-105 transition-transform duration-1000">
+            <!-- تدرجات لونية فاخرة تحاكي إضاءة المقهى الليلية الدافئة -->
+            <div class="absolute inset-0 bg-gradient-to-b from-tinto-dark/90 via-tinto-dark/70 to-tinto-dark"></div>
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(195,180,150,0.14)_0%,transparent_65%)]"></div>
+        </div>
+
+        <!-- محتوى الـ Hero والعبارة التسويقية المحورية -->
+        <div class="relative z-10 max-w-4xl mx-auto text-center space-y-8 animate-fade-up">
+            
+            <!-- شارة الهوية -->
+            <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-tinto-espresso/80 border border-tinto-sand/30 text-tinto-sand text-xs sm:text-sm tracking-wide">
+                <span class="w-2 h-2 rounded-full bg-tinto-gold animate-ping"></span>
+                <span data-i18n="hero_badge">قهوة مختصة • Specialty Coffee</span>
+            </div>
+
+            <!-- العبارة التسويقية الرئيسية (العربية) -->
+            <div class="space-y-3">
+                <h1 class="font-serifAr text-3xl sm:text-5xl md:text-6xl font-bold text-tinto-cream leading-snug sm:leading-tight">
+                    <span data-i18n="hero_line1">كل كوفي يقدّم قهوة مختصة...</span>
+                    <br class="hidden sm:block">
+                    <span class="inline-block mt-2">
+                        <span data-i18n="hero_line2_pre">لكن</span>
+                        <span class="font-serifEn text-4xl sm:text-6xl md:text-7xl text-tinto-gold tracking-[0.14em] px-2 sm:px-3 animate-glow-pulse inline-block">TINTO</span>
+                        <span data-i18n="hero_line2_post">له حكاية مختلفة.</span>
+                    </span>
+                </h1>
+            </div>
+
+            <!-- العبارة التسويقية بالإنجليزية -->
+            <p dir="ltr" class="font-serifEn italic text-lg sm:text-2xl md:text-3xl text-tinto-sandLight/90 tracking-wide max-w-2xl mx-auto">
+                “Every Café Serves Specialty Coffee. <span class="text-tinto-gold font-semibold not-italic">Tinto</span> Tells a Different Story.”
+            </p>
+
+            <!-- خط زخرفي دقيق -->
+            <div class="flex items-center justify-center gap-4 pt-1">
+                <span class="h-px w-12 sm:w-20 bg-gradient-to-r from-transparent to-tinto-sand/60"></span>
+                <i class="fa-solid fa-mug-hot text-tinto-gold text-sm"></i>
+                <span class="h-px w-12 sm:w-20 bg-gradient-to-l from-transparent to-tinto-sand/60"></span>
+            </div>
+
+            <!-- أزرار الدعوة لاتخاذ إجراء (CTA) -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
+                <a href="#menu" class="w-full sm:w-auto px-8 py-4 rounded-full bg-tinto-sand text-tinto-dark font-bold text-sm sm:text-base hover:bg-tinto-gold hover:scale-[1.03] active:scale-95 transition-all duration-300 shadow-[0_10px_30px_rgba(195,180,150,0.3)] flex items-center justify-center gap-2.5">
+                    <span data-i18n="btn_explore_menu">استعراض المنيو</span>
+                    <i class="fa-solid fa-arrow-left rtl:rotate-0 ltr:rotate-180 text-xs"></i>
+                </a>
+                <a href="#story" class="w-full sm:w-auto px-8 py-4 rounded-full bg-tinto-espresso/70 backdrop-blur-md border border-tinto-sand/40 text-tinto-cream font-semibold text-sm sm:text-base hover:border-tinto-gold hover:text-tinto-gold transition-all duration-300 flex items-center justify-center gap-2.5">
+                    <span data-i18n="btn_discover_tinto">اكتشف Tinto</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- مؤشر النزول للأسفل -->
+        <a href="#hours-bar" aria-label="النزول للأسفل" class="hidden sm:flex absolute bottom-7 left-1/2 -translate-x-1/2 flex-col items-center gap-1 text-tinto-sand/70 hover:text-tinto-gold transition-colors animate-float">
+            <span class="text-[11px] tracking-widest uppercase font-sansEn">Scroll</span>
+            <i class="fa-solid fa-chevron-down text-xs"></i>
+        </a>
+    </section>
+
+    <!-- ==================== 3. شريط أوقات العمل الرسمية (من بطاقة المقهى) ==================== -->
+    <section id="hours-bar" class="bg-tinto-espresso text-tinto-cream border-y border-tinto-sand/20 py-5 px-4 sm:px-8">
+        <div class="max-w-7xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
+            <div class="flex items-center gap-2.5 text-tinto-gold font-semibold">
+                <i class="fa-regular fa-clock text-base"></i>
+                <span data-i18n="hours_title">أوقات العمل الرسمية:</span>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-tinto-sandLight">
+                <div class="flex items-center gap-2">
+                    <span class="text-tinto-cream font-medium" data-i18n="days_sun_thu">من الأحد - الخميس:</span>
+                    <span dir="ltr" class="font-sansEn text-tinto-gold font-semibold">6:30am - 11:00pm</span>
+                </div>
+                <span class="hidden sm:inline text-tinto-sand/30">|</span>
+                <div class="flex items-center gap-2">
+                    <span class="text-tinto-cream font-medium" data-i18n="day_fri">الجمعة:</span>
+                    <span dir="ltr" class="font-sansEn text-tinto-gold font-semibold">2:30pm - 11:00pm</span>
+                </div>
+                <span class="hidden sm:inline text-tinto-sand/30">|</span>
+                <div class="flex items-center gap-2">
+                    <span class="text-tinto-cream font-medium" data-i18n="day_sat">السبت:</span>
+                    <span dir="ltr" class="font-sansEn text-tinto-gold font-semibold">8:00am - 11:00pm</span>
+                </div>
+            </div>
+            <a href="https://maps.app.goo.gl/hTENJN8DMJDtsRV47?g_st=ac" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-tinto-gold hover:underline font-medium">
+                <i class="fa-solid fa-location-dot"></i>
+                <span data-i18n="view_map_short">الموقع على الخريطة</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- ==================== 4. قسم المنتجات المميزة (Signature Selection) ==================== -->
+    <section id="featured" class="py-20 sm:py-24 px-4 sm:px-8 max-w-7xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-14 space-y-3">
+            <span class="text-xs font-sansEn uppercase tracking-[0.3em] text-tinto-roast/70 font-semibold">Signature Selection</span>
+            <h2 class="font-serifAr text-3xl sm:text-4xl font-bold text-tinto-espresso" data-i18n="featured_title">مختارات Tinto المميزة</h2>
+            <p class="text-tinto-roast/80 text-sm sm:text-base" data-i18n="featured_subtitle">توليفة متوازنة من أجود محاصيل القهوة المختصة، محضّرة بعناية لتمنحك مذاقاً لا يُنسى.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+            <!-- بطاقة 1 -->
+            <div class="group bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl border border-tinto-sand/30 transition-all duration-500 flex flex-col">
+                <div class="relative h-60 overflow-hidden bg-tinto-espresso">
+                    <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=800&q=85" 
+                         alt="Iced Spanish Latte" 
+                         onerror="this.src='https://placehold.co/600x600/231A15/E6D5B8?text=Iced+Spanish+Latte'"
+                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    <span class="absolute top-4 right-4 px-3 py-1 rounded-full bg-tinto-dark/80 backdrop-blur-md text-tinto-gold text-[11px] font-sansEn tracking-wider uppercase">Iced</span>
+                </div>
+                <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                    <div>
+                        <div class="flex items-center justify-between gap-2">
+                            <h3 dir="ltr" class="font-serifEn text-2xl font-bold text-tinto-espresso">Spanish Latte</h3>
+                            <span dir="ltr" class="font-sansEn text-sm font-bold px-3 py-1 rounded-full bg-tinto-sand/25 text-tinto-espresso">1.400 RO</span>
+                        </div>
+                        <p class="text-xs text-tinto-roast/75 mt-2 leading-relaxed" data-i18n="desc_spanish">إسبريسو غني ممزوج بالحليب البارد ولمسة حلاوة كريمية متوازنة.</p>
+                    </div>
+                    <a href="#menu" class="inline-flex items-center gap-1.5 text-xs font-bold text-tinto-espresso group-hover:text-tinto-roast transition-colors">
+                        <span data-i18n="view_in_menu">عرض في المنيو</span>
+                        <i class="fa-solid fa-arrow-left rtl:rotate-0 ltr:rotate-180 text-[10px]"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- بطاقة 2 -->
+            <div class="group bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl border border-tinto-sand/30 transition-all duration-500 flex flex-col">
+                <div class="relative h-60 overflow-hidden bg-tinto-espresso">
+                    <img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=800&q=85" 
+                         alt="Pistachio Latte" 
+                         onerror="this.src='https://placehold.co/600x600/231A15/E6D5B8?text=Pistachio+Latte'"
+                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    <span class="absolute top-4 right-4 px-3 py-1 rounded-full bg-tinto-dark/80 backdrop-blur-md text-tinto-gold text-[11px] font-sansEn tracking-wider uppercase">Iced / Hot</span>
+                </div>
+                <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                    <div>
+                        <div class="flex items-center justify-between gap-2">
+                            <h3 dir="ltr" class="font-serifEn text-2xl font-bold text-tinto-espresso">Pistachio Latte</h3>
+                            <span dir="ltr" class="font-sansEn text-sm font-bold px-3 py-1 rounded-full bg-tinto-sand/25 text-tinto-espresso">1.200 RO</span>
+                        </div>
+                        <p class="text-xs text-tinto-roast/75 mt-2 leading-relaxed" data-i18n="desc_pistachio">نكهة الفستق الفاخرة مع الإسبريسو المختص وقوام الحليب المخملي.</p>
+                    </div>
+                    <a href="#menu" class="inline-flex items-center gap-1.5 text-xs font-bold text-tinto-espresso group-hover:text-tinto-roast transition-colors">
+                        <span data-i18n="view_in_menu">عرض في المنيو</span>
+                        <i class="fa-solid fa-arrow-left rtl:rotate-0 ltr:rotate-180 text-[10px]"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- بطاقة 3 -->
+            <div class="group bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl border border-tinto-sand/30 transition-all duration-500 flex flex-col">
+                <div class="relative h-60 overflow-hidden bg-tinto-espresso">
+                    <img src="https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&w=800&q=85" 
+                         alt="Cortado" 
+                         onerror="this.src='https://placehold.co/600x600/231A15/E6D5B8?text=Cortado'"
+                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    <span class="absolute top-4 right-4 px-3 py-1 rounded-full bg-tinto-dark/80 backdrop-blur-md text-tinto-gold text-[11px] font-sansEn tracking-wider uppercase">Hot</span>
+                </div>
+                <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                    <div>
+                        <div class="flex items-center justify-between gap-2">
+                            <h3 dir="ltr" class="font-serifEn text-2xl font-bold text-tinto-espresso">Cortado</h3>
+                            <span dir="ltr" class="font-sansEn text-sm font-bold px-3 py-1 rounded-full bg-tinto-sand/25 text-tinto-espresso">1.000 RO</span>
+                        </div>
+                        <p class="text-xs text-tinto-roast/75 mt-2 leading-relaxed" data-i18n="desc_cortado">توازن مثالي بين جرعة الإسبريسو المركزة والحليب المبخر بنعومة.</p>
+                    </div>
+                    <a href="#menu" class="inline-flex items-center gap-1.5 text-xs font-bold text-tinto-espresso group-hover:text-tinto-roast transition-colors">
+                        <span data-i18n="view_in_menu">عرض في المنيو</span>
+                        <i class="fa-solid fa-arrow-left rtl:rotate-0 ltr:rotate-180 text-[10px]"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- بطاقة 4 -->
+            <div class="group bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl border border-tinto-sand/30 transition-all duration-500 flex flex-col">
+                <div class="relative h-60 overflow-hidden bg-tinto-espresso">
+                    <img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=800&q=85" 
+                         alt="Saffron Latte" 
+                         onerror="this.src='https://placehold.co/600x600/231A15/E6D5B8?text=Saffron+Latte'"
+                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    <span class="absolute top-4 right-4 px-3 py-1 rounded-full bg-tinto-dark/80 backdrop-blur-md text-tinto-gold text-[11px] font-sansEn tracking-wider uppercase">Iced / Hot</span>
+                </div>
+                <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                    <div>
+                        <div class="flex items-center justify-between gap-2">
+                            <h3 dir="ltr" class="font-serifEn text-2xl font-bold text-tinto-espresso">Saffron Latte</h3>
+                            <span dir="ltr" class="font-sansEn text-sm font-bold px-3 py-1 rounded-full bg-tinto-sand/25 text-tinto-espresso">1.300 RO</span>
+                        </div>
+                        <p class="text-xs text-tinto-roast/75 mt-2 leading-relaxed" data-i18n="desc_saffron">عبق الزعفران الشرقي الفاخر ممتزجاً بنعومة اللاتيه المختص.</p>
+                    </div>
+                    <a href="#menu" class="inline-flex items-center gap-1.5 text-xs font-bold text-tinto-espresso group-hover:text-tinto-roast transition-colors">
+                        <span data-i18n="view_in_menu">عرض في المنيو</span>
+                        <i class="fa-solid fa-arrow-left rtl:rotate-0 ltr:rotate-180 text-[10px]"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. قسم المنيو المتكامل (HYBRID MENU SECTION) ==================== -->
+    <section id="menu" class="py-20 sm:py-24 px-4 sm:px-8 bg-[#EFECE6] border-y border-tinto-sand/30">
+        <div class="max-w-7xl mx-auto">
+            
+            <!-- رأس القسم -->
+            <div class="text-center max-w-3xl mx-auto mb-12 space-y-3">
+                <span class="font-serifEn text-xl tracking-[0.25em] text-tinto-roast uppercase font-bold">TINTO CAFE MENU</span>
+                <h2 class="font-serifAr text-3xl sm:text-5xl font-bold text-tinto-espresso" data-i18n="menu_title">قائمة المشروبات</h2>
+                <p class="text-tinto-roast/80 text-sm sm:text-base" data-i18n="menu_subtitle">جميع الأسعار بالريال العُماني (RO) • اختر طريقة العرض المناسبة لك</p>
+            </div>
+
+            <!-- شريط التحكم: التصنيفات + طريقة العرض + البحث -->
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4 mb-10 bg-white/80 backdrop-blur-md p-3 sm:p-4 rounded-3xl border border-tinto-sand/40 shadow-sm">
+                
+                <!-- أزرار تصنيفات المنيو الأصلي -->
+                <div class="flex items-center gap-2 overflow-x-auto no-scrollbar w-full md:w-auto justify-center md:justify-start">
+                    <button onclick="setCategoryFilter('all')" id="cat-all" class="cat-btn active px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all bg-tinto-espresso text-tinto-gold shadow-sm whitespace-nowrap" data-i18n="cat_all">
+                        الكل (28)
+                    </button>
+                    <button onclick="setCategoryFilter('iced')" id="cat-iced" class="cat-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all text-tinto-espresso hover:bg-tinto-sand/30 whitespace-nowrap">
+                        <i class="fa-regular fa-snowflake ml-1.5 text-sky-700"></i>
+                        <span dir="ltr">ICED DRINKS (11)</span>
+                    </button>
+                    <button onclick="setCategoryFilter('hot')" id="cat-hot" class="cat-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all text-tinto-espresso hover:bg-tinto-sand/30 whitespace-nowrap">
+                        <i class="fa-solid fa-fire-flame-curved ml-1.5 text-amber-700"></i>
+                        <span dir="ltr">HOT DRINKS (17)</span>
+                    </button>
+                </div>
+
+                <!-- حقل بحث سريع وأزرار تبديل طريقة العرض (بطاقات / قائمة / مختلط) -->
+                <div class="flex items-center gap-2.5 w-full md:w-auto justify-between md:justify-end">
+                    <div class="relative flex-1 md:w-56">
+                        <input type="text" id="menuSearch" oninput="renderMenu()" placeholder="ابحث عن مشروب..." class="w-full pl-9 pr-4 py-2 rounded-full bg-tinto-cream border border-tinto-sand/50 text-xs sm:text-sm focus:outline-none focus:border-tinto-espresso">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-tinto-roast/50 text-xs"></i>
+                    </div>
+
+                    <div class="flex items-center bg-tinto-cream p-1 rounded-full border border-tinto-sand/50">
+                        <button onclick="setViewMode('hybrid')" id="view-hybrid" title="عرض مختلط" class="view-btn px-3 py-1.5 rounded-full text-xs font-bold bg-tinto-sand text-tinto-dark transition-all">
+                            <i class="fa-solid fa-table-columns"></i>
+                        </button>
+                        <button onclick="setViewMode('cards')" id="view-cards" title="بطاقات مصورة" class="view-btn px-3 py-1.5 rounded-full text-xs font-bold text-tinto-roast hover:text-tinto-dark transition-all">
+                            <i class="fa-solid fa-grip"></i>
+                        </button>
+                        <button onclick="setViewMode('list')" id="view-list" title="قائمة منظمة" class="view-btn px-3 py-1.5 rounded-full text-xs font-bold text-tinto-roast hover:text-tinto-dark transition-all">
+                            <i class="fa-solid fa-list"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- حاوية عرض المنيو الديناميكية -->
+            <div id="menuContainer" class="space-y-14"></div>
+
+        </div>
+    </section>
+
+    <!-- ==================== 6. قسم حكاية Tinto (Brand Story) ==================== -->
+    <section id="story" class="py-20 sm:py-28 px-4 sm:px-8 max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            
+            <!-- الجانب البصري -->
+            <div class="lg:col-span-6 relative">
+                <div class="relative rounded-3xl overflow-hidden shadow-2xl border border-tinto-sand/40 aspect-[4/5] bg-tinto-dark">
+                    <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1000&q=85" 
+                         alt="Tinto Cafe Story" 
+                         onerror="this.src='https://placehold.co/800x1000/231A15/E6D5B8?text=TINTO+STORY'"
+                         class="w-full h-full object-cover opacity-90">
+                    <div class="absolute inset-0 bg-gradient-to-t from-tinto-dark via-transparent to-transparent"></div>
+                    
+                    <!-- بطاقة عائمة مستوحاة من اللوحة الخارجية المضيئة -->
+                    <div class="absolute bottom-6 inset-x-6 p-6 rounded-2xl bg-tinto-dark/90 backdrop-blur-md border border-tinto-gold/30 text-tinto-cream">
+                        <p class="font-serifAr text-xl sm:text-2xl text-tinto-gold font-bold">«كل كوفي يقدّم قهوة مختصة... لكن Tinto له حكاية مختلفة.»</p>
+                        <p dir="ltr" class="font-serifEn italic text-sm text-tinto-sand mt-1">Every Café Serves Specialty Coffee. Tinto Tells a Different Story.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- الجانب التحريري -->
+            <div class="lg:col-span-6 space-y-6">
+                <span class="inline-block px-4 py-1.5 rounded-full bg-tinto-sand/25 text-tinto-espresso text-xs font-bold tracking-wider uppercase" data-i18n="story_tag">هويتنا وفلسفتنا</span>
+                <h2 class="font-serifAr text-3xl sm:text-5xl font-bold text-tinto-espresso leading-tight" data-i18n="story_title">
+                    أكثر من مجرد كوب قهوة... إنها تجربة تُروى بكل تفصيل
+                </h2>
+                <p class="text-tinto-roast/85 text-base sm:text-lg leading-relaxed" data-i18n="story_p1">
+                    في <strong class="text-tinto-espresso font-serifEn tracking-wider">TINTO CAFE</strong>، نؤمن أن القهوة المختصة ليست مجرد مشروب يومي عابر، بل لحظة هدوء وإلهام تبدأ من رائحة التحميص المتقن وتكتمل مع أول رشفة.
+                </p>
+                <p class="text-tinto-roast/85 text-base sm:text-lg leading-relaxed" data-i18n="story_p2">
+                    من المشروبات الباردة المنعشة إلى الكلاسيكيات الساخنة المحضّرة بدقة، صُممت قائمتنا لتلبي ذائقة عشاق القهوة الأصيلة الباحثين عن الجودة والثبات في كل زيارة.
+                </p>
+
+                <!-- 3 ركائز للعلامة -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
+                    <div class="p-4 rounded-2xl bg-white border border-tinto-sand/30">
+                        <div class="w-10 h-10 rounded-xl bg-tinto-espresso text-tinto-gold flex items-center justify-center mb-3">
+                            <i class="fa-solid fa-seedling"></i>
+                        </div>
+                        <h4 class="font-bold text-sm text-tinto-espresso" data-i18n="pillar1_title">محاصيل مختارة</h4>
+                        <p class="text-xs text-tinto-roast/75 mt-1" data-i18n="pillar1_desc">معايير دقيقة في استخلاص الإسبريسو وتوازن النكهات.</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-white border border-tinto-sand/30">
+                        <div class="w-10 h-10 rounded-xl bg-tinto-espresso text-tinto-gold flex items-center justify-center mb-3">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        </div>
+                        <h4 class="font-bold text-sm text-tinto-espresso" data-i18n="pillar2_title">هوية مستقلة</h4>
+                        <p class="text-xs text-tinto-roast/75 mt-1" data-i18n="pillar2_desc">أجواء دافئة تجمع بين البساطة العصرية والفخامة.</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-white border border-tinto-sand/30">
+                        <div class="w-10 h-10 rounded-xl bg-tinto-espresso text-tinto-gold flex items-center justify-center mb-3">
+                            <i class="fa-solid fa-heart"></i>
+                        </div>
+                        <h4 class="font-bold text-sm text-tinto-espresso" data-i18n="pillar3_title">شغف التحضير</h4>
+                        <p class="text-xs text-tinto-roast/75 mt-1" data-i18n="pillar3_desc">كل كوب يُحضّر طازجاً عند الطلب وبعناية فائقة.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 7. معرض الصور الاحترافي (Gallery) ==================== -->
+    <section id="gallery" class="py-20 px-4 sm:px-8 bg-tinto-dark text-tinto-cream">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
+                <div>
+                    <span class="font-sansEn text-xs uppercase tracking-[0.3em] text-tinto-sand">Visual Experience</span>
+                    <h2 class="font-serifAr text-3xl sm:text-4xl font-bold text-tinto-gold mt-2" data-i18n="gallery_title">لقطات من عالم Tinto</h2>
+                </div>
+                <a href="https://www.instagram.com/tintocafe.om/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm text-tinto-sand hover:text-tinto-gold transition-colors">
+                    <i class="fa-brands fa-instagram text-lg"></i>
+                    <span dir="ltr">@tintocafe.om</span>
+                </a>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
+                <div class="col-span-2 row-span-2 rounded-3xl overflow-hidden group relative aspect-square">
+                    <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1000&q=85" 
+                         alt="Latte Art" 
+                         onerror="this.src='https://placehold.co/800x800/231A15/E6D5B8?text=TINTO+LATTE'"
+                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-tinto-dark/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity p-6 flex items-end">
+                        <span class="font-serifEn text-xl text-tinto-gold">Crafted with Precision</span>
+                    </div>
+                </div>
+                <div class="rounded-3xl overflow-hidden group relative aspect-square">
+                    <img src="https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=700&q=85" 
+                         alt="Iced Coffee" 
+                         onerror="this.src='https://placehold.co/600x600/231A15/E6D5B8?text=ICED+COFFEE'"
+                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                </div>
+                <div class="rounded-3xl overflow-hidden group relative aspect-square">
+                    <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=700&q=85" 
+                         alt="Espresso Pour" 
+                         onerror="this.src='https://placehold.co/600x600/231A15/E6D5B8?text=ESPRESSO'"
+                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                </div>
+                <div class="rounded-3xl overflow-hidden group relative aspect-square">
+                    <img src="https://images.unsplash.com/photo-1485808191679-5f86510681a2?auto=format&fit=crop&w=700&q=85" 
+                         alt="Specialty Beans" 
+                         onerror="this.src='https://placehold.co/600x600/231A15/E6D5B8?text=SPECIALTY'"
+                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                </div>
+                <div class="rounded-3xl overflow-hidden group relative aspect-square">
+                    <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=700&q=85" 
+                         alt="Cappuccino" 
+                         onerror="this.src='https://placehold.co/600x600/231A15/E6D5B8?text=CAPPUCCINO'"
+                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 8. قسم التواصل والموقع (Contact & Location) ==================== -->
+    <section id="contact" class="py-20 sm:py-24 px-4 sm:px-8 max-w-7xl mx-auto">
+        <div class="bg-tinto-espresso text-tinto-cream rounded-[2rem] p-8 sm:p-12 lg:p-16 shadow-2xl border border-tinto-sand/25 relative overflow-hidden">
+            <!-- لمسة إضاءة خلفية -->
+            <div class="absolute -top-24 -left-24 w-72 h-72 rounded-full bg-tinto-sand/10 blur-3xl pointer-events-none"></div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-10">
+                
+                <!-- معلومات التواصل وأوقات العمل -->
+                <div class="lg:col-span-7 space-y-8">
+                    <div>
+                        <span class="font-sansEn text-xs uppercase tracking-[0.3em] text-tinto-sand">Visit & Connect</span>
+                        <h2 class="font-serifAr text-3xl sm:text-4xl font-bold text-tinto-gold mt-2" data-i18n="contact_title">زورونا في Tinto Cafe</h2>
+                        <p class="text-tinto-sandLight/85 text-sm sm:text-base mt-2" data-i18n="contact_subtitle">يسعدنا استقبالكم وتقديم قهوتكم المفضلة طوال أيام الأسبوع.</p>
+                    </div>
+
+                    <!-- بطاقة أوقات العمل الرسمية المطابقة للصورة المرفقة -->
+                    <div class="p-6 rounded-2xl bg-tinto-dark/70 border border-tinto-sand/20 space-y-3">
+                        <h3 class="text-sm font-bold text-tinto-gold flex items-center gap-2">
+                            <i class="fa-regular fa-clock"></i>
+                            <span data-i18n="hours_card_title">ساعات العمل</span>
+                        </h3>
+                        <div class="space-y-2.5 text-sm">
+                            <div class="flex items-center justify-between border-b border-tinto-sand/10 pb-2">
+                                <span class="text-tinto-cream" data-i18n="days_sun_thu">من الأحد - الخميس</span>
+                                <span dir="ltr" class="font-sansEn font-semibold text-tinto-gold">6:30am – 11:00pm</span>
+                            </div>
+                            <div class="flex items-center justify-between border-b border-tinto-sand/10 pb-2">
+                                <span class="text-tinto-cream" data-i18n="day_fri">الجمعة</span>
+                                <span dir="ltr" class="font-sansEn font-semibold text-tinto-gold">2:30pm – 11:00pm</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-tinto-cream" data-i18n="day_sat">السبت</span>
+                                <span dir="ltr" class="font-sansEn font-semibold text-tinto-gold">8:00am – 11:00pm</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- أزرار التواصل الحقيقية -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <!-- اتصال -->
+                        <a href="tel:+96877657798" class="flex items-center justify-center gap-3 p-4 rounded-2xl bg-tinto-sand text-tinto-dark font-bold text-sm hover:bg-tinto-gold transition-all shadow-lg">
+                            <i class="fa-solid fa-phone"></i>
+                            <span dir="ltr">+968 77657798</span>
+                        </a>
+
+                        <!-- إنستغرام -->
+                        <a href="https://www.instagram.com/tintocafe.om/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-3 p-4 rounded-2xl bg-tinto-dark border border-tinto-sand/40 text-tinto-cream font-bold text-sm hover:border-tinto-gold hover:text-tinto-gold transition-all">
+                            <i class="fa-brands fa-instagram text-lg"></i>
+                            <span dir="ltr">@tintocafe.om</span>
+                        </a>
+
+                        <!-- خرائط جوجل -->
+                        <a href="https://maps.app.goo.gl/hTENJN8DMJDtsRV47?g_st=ac" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-3 p-4 rounded-2xl bg-tinto-dark border border-tinto-sand/40 text-tinto-cream font-bold text-sm hover:border-tinto-gold hover:text-tinto-gold transition-all">
+                            <i class="fa-solid fa-map-location-dot text-lg text-tinto-gold"></i>
+                            <span data-i18n="btn_google_maps">Google Maps</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- بطاقة الخريطة التفاعلية -->
+                <div class="lg:col-span-5">
+                    <div class="rounded-3xl overflow-hidden border border-tinto-sand/30 bg-tinto-dark p-6 text-center space-y-5 shadow-xl">
+                        <div class="w-16 h-16 rounded-2xl bg-tinto-espresso border border-tinto-gold/40 mx-auto flex items-center justify-center logo-glow">
+                            <i class="fa-solid fa-location-dot text-2xl text-tinto-gold"></i>
+                        </div>
+                        <div class="space-y-1">
+                            <h4 class="font-serifEn text-2xl font-bold text-tinto-gold tracking-widest">TINTO CAFE</h4>
+                            <p class="text-xs text-tinto-sandLight" data-i18n="location_hint">اضغط أدناه لفتح الموقع مباشرة عبر خرائط جوجل والحصول على الاتجاهات</p>
+                        </div>
+                        <a href="https://maps.app.goo.gl/hTENJN8DMJDtsRV47?g_st=ac" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 w-full py-3.5 px-6 rounded-full bg-tinto-gold text-tinto-dark font-bold text-sm hover:bg-white transition-all">
+                            <span data-i18n="open_directions">الانتقال إلى الموقع</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                        </a>
+                        <button onclick="copyPhoneNumber()" class="text-xs text-tinto-sand hover:text-tinto-gold underline block mx-auto pt-1">
+                            <span id="copyText" data-i18n="copy_phone">نسخ رقم الهاتف: 77657798 968+</span>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 9. FOOTER فاخر ==================== -->
+    <footer class="bg-tinto-dark text-tinto-sandLight border-t border-tinto-sand/15 pt-16 pb-12 px-4 sm:px-8">
+        <div class="max-w-7xl mx-auto flex flex-col items-center text-center space-y-6">
+            
+            <!-- الشعار -->
+            <div class="flex flex-col items-center">
+                <span class="font-serifEn text-4xl font-bold tracking-[0.22em] text-tinto-gold">TINTO</span>
+                <span class="font-sansEn text-xs tracking-[0.45em] text-tinto-sand uppercase mt-1">CAFE</span>
+            </div>
+
+            <!-- العبارة التسويقية -->
+            <p class="font-serifAr text-lg sm:text-xl text-tinto-cream/90 max-w-xl">
+                «كل كوفي يقدّم قهوة مختصة... لكن <span class="font-serifEn text-tinto-gold tracking-wider">TINTO</span> له حكاية مختلفة.»
+            </p>
+
+            <!-- روابط سريعة -->
+            <div class="flex flex-wrap justify-center gap-6 text-xs sm:text-sm text-tinto-sand/80">
+                <a href="#hero" class="hover:text-tinto-gold transition-colors" data-i18n="nav_home">الرئيسية</a>
+                <a href="#featured" class="hover:text-tinto-gold transition-colors" data-i18n="nav_featured">المختارات</a>
+                <a href="#menu" class="hover:text-tinto-gold transition-colors" data-i18n="nav_menu">المنيو</a>
+                <a href="#story" class="hover:text-tinto-gold transition-colors" data-i18n="nav_story">حكاية Tinto</a>
+                <a href="#contact" class="hover:text-tinto-gold transition-colors" data-i18n="nav_contact">الموقع والتواصل</a>
+            </div>
+
+            <!-- أيقونات التواصل -->
+            <div class="flex items-center gap-4 pt-2">
+                <a href="tel:+96877657798" aria-label="اتصال" class="w-10 h-10 rounded-full bg-tinto-espresso border border-tinto-sand/30 flex items-center justify-center text-tinto-gold hover:bg-tinto-sand hover:text-tinto-dark transition-all">
+                    <i class="fa-solid fa-phone text-sm"></i>
+                </a>
+                <a href="https://www.instagram.com/tintocafe.om/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-10 h-10 rounded-full bg-tinto-espresso border border-tinto-sand/30 flex items-center justify-center text-tinto-gold hover:bg-tinto-sand hover:text-tinto-dark transition-all">
+                    <i class="fa-brands fa-instagram text-base"></i>
+                </a>
+                <a href="https://maps.app.goo.gl/hTENJN8DMJDtsRV47?g_st=ac" target="_blank" rel="noopener noreferrer" aria-label="Google Maps" class="w-10 h-10 rounded-full bg-tinto-espresso border border-tinto-sand/30 flex items-center justify-center text-tinto-gold hover:bg-tinto-sand hover:text-tinto-dark transition-all">
+                    <i class="fa-solid fa-location-dot text-sm"></i>
+                </a>
+            </div>
+
+            <div class="w-full max-w-md h-px bg-tinto-sand/15"></div>
+
+            <p class="text-xs text-tinto-sand/60 font-sansEn">
+                &copy; <span id="year"></span> TINTO CAFE (<span dir="ltr">@tintocafe.om</span>). All Rights Reserved.
+            </p>
+        </div>
+    </footer>
+
+    <!-- شريط سفلي سريع للهواتف الذكية (Mobile Quick Action Bar) -->
+    <div class="md:hidden fixed bottom-0 inset-x-0 z-40 glass-dark border-t border-tinto-sand/25 px-4 py-2.5 flex items-center justify-around">
+        <a href="#menu" class="flex flex-col items-center gap-1 text-tinto-gold text-[11px] font-medium">
+            <i class="fa-solid fa-mug-saucer text-sm"></i>
+            <span data-i18n="nav_menu">المنيو</span>
+        </a>
+        <a href="tel:+96877657798" class="flex flex-col items-center gap-1 text-tinto-cream hover:text-tinto-gold text-[11px] font-medium">
+            <i class="fa-solid fa-phone text-sm"></i>
+            <span data-i18n="mobile_call">اتصال</span>
+        </a>
+        <a href="https://maps.app.goo.gl/hTENJN8DMJDtsRV47?g_st=ac" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center gap-1 text-tinto-cream hover:text-tinto-gold text-[11px] font-medium">
+            <i class="fa-solid fa-location-dot text-sm"></i>
+            <span data-i18n="mobile_map">الموقع</span>
+        </a>
+        <a href="https://www.instagram.com/tintocafe.om/" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center gap-1 text-tinto-cream hover:text-tinto-gold text-[11px] font-medium">
+            <i class="fa-brands fa-instagram text-sm"></i>
+            <span>Instagram</span>
+        </a>
+    </div>
+
+    <!-- رسالة تنبيه أنيقة (Toast Notification) -->
+    <div id="toast" class="fixed bottom-20 md:bottom-8 right-1/2 translate-x-1/2 z-50 px-5 py-3 rounded-full bg-tinto-espresso text-tinto-gold border border-tinto-gold/40 text-xs font-bold shadow-2xl opacity-0 pointer-events-none transition-opacity duration-300">
+        تم نسخ رقم الهاتف بنجاح!
+    </div>
+
+    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+    <script>
+        /**
+         * قاعدة بيانات المنيو الكاملة المستخرجة بدقة 100% من صورة المنيو الأصلية لـ TINTO CAFE
+         * تم تدقيق الإملاء الإنجليزي وتزويد كل منتج بصورة واقعية مستقلة ومناسبة
+         */
+        const menuData = [
+            // ================= ICED DRINKS (11 منتجاً) =================
+            {
+                id: 'iced-1',
+                category: 'iced',
+                nameEn: 'Latte',
+                nameAr: 'آيس لاتيه',
+                price: '1.300 RO',
+                featured: true,
+                descAr: 'جرعة إسبريسو مختص مع حليب طازج بارد وثلج.',
+                descEn: 'Specialty espresso shot poured over chilled fresh milk and ice.',
+                image: 'https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=700&q=80'
+            },
+            {
+                id: 'iced-2',
+                category: 'iced',
+                nameEn: 'Americano',
+                nameAr: 'آيس أمريكانو',
+                price: '1.000 RO',
+                featured: true,
+                descAr: 'إسبريسو مزدوج ممزوج بالماء البارد المنعش ومكعبات الثلج.',
+                descEn: 'Double shot of rich espresso topped with cold filtered water and ice.',
+                image: 'https://images.unsplash.com/photo-1517959105821-eaf2591984ca?auto=format&fit=crop&w=700&q=80'
+            },
+            {
+                id: 'iced-3',
+                category: 'iced',
+                nameEn: 'Spanish Latte',
+                nameAr: 'آيس سبانش لاتيه',
+                price: '1.400 RO',
+                featured: true,
+                descAr: 'مزيج كريمي غني من الإسبريسو والحليب المحلى البارد.',
+                descEn: 'Velvety blend of specialty espresso and sweetened chilled milk.',
+                image: 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=700&q=80'
+            },
+            {
+                id: 'iced-4',
+                category: 'iced',
+                nameEn: 'Caramel Latte',
+                nameAr: 'آيس كراميل لاتيه',
+                price: '1.400 RO',
+                featured: true,
+                descAr: 'لاتيه بارد بنكهة الكراميل الذهبي الغني.',
+                descEn: 'Chilled espresso latte infused with smooth golden caramel.',
+                image: 'https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?auto=format&fit=crop&w=700&q=80'
+            },
+            {
+                id: 'iced-5',
+                category: 'iced',
+                nameEn: 'Salted Caramel',
+                nameAr: 'آيس سولتد كراميل',
+                price: '1.400 RO',
+                featured: false,
+                descAr: 'توازن رائع بين حلاوة الكراميل ولمسة الملح البحري.',
+                descEn: 'Rich iced latte balanced with sweet and savory salted caramel.',
+                image: 'https://images.unsplash.com/photo-1592663527359-cf6642f54cff?auto=format&fit=crop&w=700&q=80'
+            },
+            {
+                id: 'iced-6',
+                category: 'iced',
+                nameEn: 'Saffron Latte',
+                nameAr: 'آيس زعفران لاتيه',
+                price: '1.300 RO',
+                featured: false,
+                descAr: 'قهوة باردة معطرة بنكهة الزعفران الفاخر.',
+                descEn: 'Chilled specialty latte infused with aromatic premium saffron.',
+                image: 'https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=700&q=80'
+            },
+            {
+                id: 'iced-7',
+                category: 'iced',
+                nameEn: 'Vanilla Latte',
+                nameAr: 'آيس فانيلا لاتيه',
+                price: '1.300 RO',
+                featured: false,
+                descAr: 'إسبريسو بارد وحليب ناعم بلمسة الفانيلا العطرية.',
+                descEn: 'Smooth iced latte accented with delicate vanilla notes.',
+                image: 'https://images.unsplash.com/photo-1578314675249-a6910f80cc4e?auto=format&fit=crop&w=700&q=80'
+            },
+            {
+                id: 'iced-8',
+                category: 'iced',
+                nameEn: 'Rose Latte',
+                nameAr: 'آيس روز لاتيه',
+                price: '1.300 RO',
+                featured: false,
+                descAr: 'لاتيه بارد منعش بنكهة الورد الفاخرة.',
+                descEn: 'Refreshing chilled latte subtly infused with floral rose essence.',
+                image: 'https://images.unsplash.com/photo-1553909489-cd47e0907980?auto=format&fit=crop&w=700&q=80'
+            },
+            {
+                id: 'iced-9',
+                category: 'iced',
+                nameEn: 'Pistachio Latte',
+                nameAr: 'آيس بستاشيو لاتيه',
+                price: '1.200 RO',
+                featured: true,
+                descAr: 'مزيج الفستق الكريمي مع الإسبريسو والحليب البارد.',
+                descEn: 'Creamy pistachio flavor blended with espresso and chilled milk.',
+                image: 'https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=700&q=80'
+            },
+            {
+                id: 'iced-10',
+                category: 'iced',
+                nameEn: 'White Mocha',
+                nameAr: 'آيس وايت موكا',
+                price: '1.300 RO',
+                featured: false,
+                descAr: 'شوكولاتة بيضاء مخملية ممزوجة بالإسبريسو والحليب البارد.',
+                descEn: 'Velvety white chocolate fused with bold espresso and cold milk.',
+                image: 'https://images.unsplash.com/photo-1585494156145-1c60a4fe952b?auto=format&fit=crop&w=700&q=80'
+            },
+            {
+                id: 'iced-11',
+                category: 'iced',
+                nameEn: 'Dark Mocha',
+                nameAr: 'آيس دارك موكا',
+                price: '1.400 RO',
+                featured: false,
+                descAr: 'شوكولاتة داكنة غنية مع إسبريسو بارد وحليب.',
+                descEn: 'Deep dark chocolate combined with specialty espresso over ice.',
+                image: 'https://images.unsplash.com/photo-1578314675249-a6910f80cc4e?auto=format&fit=crop&w=700&q=80'
+            },
+
+            // ================= HOT DRINKS (17 منتجاً) =================
+            {
+                id: 'hot-1',
+                category: 'hot',
+                nameEn: 'Espresso',
+                nameAr: 'إسبريسو',
+                price: '0.800 RO',
+                featured: true,
+                descAr: 'استخلاص نقي ومركز لأجود حبوب القهوة المختصة.',
+                descEn: 'Pure, concentrated extraction of our signature specialty coffee beans.',
+                image: 'https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?auto=format&fit=crop&w=700&q=80'
+            },
+            {
+                id: 'hot-2',
+                category: 'hot',
+                nameEn: 'Cortado',
+                nameAr: 'كورتادو',
+                price: '1.000 RO',
+                featured: true,
+                descAr: 'كمية متساوية من الإسبريسو والحليب المبخر بنعومة.',
+                descEn: 'Equal parts rich espresso and silky steamed milk.',
+                image: 'https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&w=700&q=80'
+            },
+            {
+                id: 'hot-3',
+                category: 'hot',
+                nameEn: 'Flat White',
+                nameAr: 'فلات وايت',
+                price: '1.200 RO',
+                featured: true,
+                descAr: 'إسبريسو مزدوج مع طبقة رقيقة مخملية من الحليب المبخر.',
+                descEn: 'Double espresso topped with velvety micro-foamed milk.',
+                image: 'https://images.unsplash.com/photo-1577968897966-3d4325b36b61?auto=format&fit=crop&w=700&q=80'
+            },
+            {
+                id: 'hot-4',
+                category: 'hot',
+                nameEn: 'Latte',
+                nameAr: 'لاتيه ساخن',
+                price: '1.300 RO',
+                featured: false,
+                descAr: 'إسبريسو ناعم مع حليب مبخر ورغوة خفيفة.',
+                descEn: 'Smooth espresso balanced with steamed milk and light foam.',
+                image: 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=700&q=80'
+            },
+            {
+                id: 'hot-5',
+                category: 'hot',
+                nameEn: 'Cappuccino',
+                nameAr: 'كابتشينو',
+                price: '1.200 RO',
+                featured: true,
+                descAr: 'إسبريسو كلاسيكي مع رغوة حليب غنية وكثيفة.',
+                descEn: 'Classic espresso crowned with rich, airy steamed milk foam.',
+                image: 'https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=700&q=80'
+            },
+            {
+                id: 'hot-6',
+                category: 'hot',
+                nameEn: 'Americano',
+                nameAr: 'أمريكانو ساخن',
+                price: '1.000 RO',
+                featured: false,
+                descAr: 'إسبريسو ممزوج بالماء الساخن لقوام صافٍ ونكهة واضحة.',
+                descEn: 'Rich espresso shots lengthened with hot water for a clean cup.',
+                image: 'https://images.unsplash.com/photo-1551030173-122aabc4489c?auto=format&fit=crop&w=700&q=80'
+            },
+            {
+                id: 'hot-7',
+                category: 'hot',
+                nameEn: 'Spanish Cortado',
+                nameAr: 'سبانش كورتادو',
+                price: '1.200 RO',
+                featured: false,
+                descAr: 'كورتادو دافئ مع لمسة حلاوة كريمية مميزة.',
+                descEn: 'Warm cortado crafted with a touch of creamy sweetness.',
+                image: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=700&q=80'
+            },
+            {
+                id: 'hot-8',
+                category: 'hot',
+                nameEn: 'Hot Chocolate',
+                nameAr: 'هوت شوكلت',
+                price: '1.300 RO',
+                featured: false,
+                descAr: 'شوكولاتة ساخنة غنية بقوام كريمي دافئ.',
+                descEn: 'Rich and comforting velvety hot chocolate.',
+                image: 'https://images.unsplash.com/photo-1542990253-0d0f5be5f0ed?auto=format&fit=crop&w=700&q=80'
+            },
+            {
+                id: 'hot-9',
+                category: 'hot',
+                nameEn: 'Dark Mocha',
+                nameAr: 'دارك موكا ساخن',
+                price: '1.300 RO',
+                featured: false,
+                descAr: 'مزيج الشوكولاتة الداكنة مع الإسبريسو الساخن.',
+                descEn: 'Bold dark chocolate melted into hot specialty espresso.',
+                image: 'https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=700&q=80'
+            },
+            {
+                id: 'hot-10',
+                category: 'hot',
+                nameEn: 'White Mocha',
+                nameAr: 'وايت موكا ساخن',
+                price: '1.300 RO',
+                featured: false,
+                descAr: 'شوكولاتة بيضاء كريمية مع الإسبريسو والحليب المبخر.',
+                descEn: 'Creamy white chocolate blended with hot espresso and steamed milk.',
+                image: 'https://images.unsplash.com/photo-1512568400610-62da28bc8a13?auto=format&fit=crop&w=700&q=80'
+            },
+            {
+                id: 'hot-11',
+                category: 'hot',
+                nameEn: 'Pistachio Latte',
+                nameAr: 'بستاشيو لاتيه ساخن',
+                price: '1.300 RO',
+                featured: false,
+                descAr: 'لاتيه ساخن غني بنكهة الفستق الفاخرة.',
+                descEn: 'Warm velvety latte infused with rich pistachio flavor.',
+                image: 'https://images.unsplash.com/photo-1497636577773-f1231844b336?auto=format&fit=crop&w=700&q=80'
+            },
+            {
+                id: 'hot-12',
+                category: 'hot',
+                nameEn: 'Rose Latte',
+                nameAr: 'روز لاتيه ساخن',
+                price: '1.300 RO',
+                featured: false,
+                descAr: 'لاتيه ساخن بلمسة عطرية ناعمة من الورد.',
+                descEn: 'Aromatic hot latte delicately infused with rose essence.',
+                image: 'https://images.unsplash.com/photo-1485808191679-5f86510681a2?auto=format&fit=crop&w=700&q=80'
+            },
+            {
+                id: 'hot-13',
+                category: 'hot',
+                nameEn: 'Vanilla Latte',
+                nameAr: 'فانيلا لاتيه ساخن',
+                price: '1.300 RO',
+                featured: false,
+                descAr: 'لاتيه ساخن كلاسيكي بنكهة الفانيلا الدافئة.',
+                descEn: 'Classic steamed milk latte enhanced with warm vanilla.',
+                image: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=700&q=80'
+            },
+            {
+                id: 'hot-14',
+                category: 'hot',
+                nameEn: 'Salted Caramel Latte',
+                nameAr: 'سولتد كراميل لاتيه ساخن',
+                price: '1.300 RO',
+                featured: false,
+                descAr: 'لاتيه ساخن بنكهة الكراميل المملح المتوازنة.',
+                descEn: 'Warm latte crafted with smooth salted caramel.',
+                image: 'https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=700&q=80'
+            },
+            {
+                id: 'hot-15',
+                category: 'hot',
+                nameEn: 'Caramel Latte',
+                nameAr: 'كراميل لاتيه ساخن',
+                price: '1.300 RO',
+                featured: false,
+                descAr: 'لاتيه ساخن مع لمسة الكراميل الذهبي الحلو.',
+                descEn: 'Steamed milk latte finished with golden caramel sweetness.',
+                image: 'https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=700&q=80'
+            },
+            {
+                id: 'hot-16',
+                category: 'hot',
+                nameEn: 'Spanish Latte',
+                nameAr: 'سبانش لاتيه ساخن',
+                price: '1.400 RO',
+                featured: false,
+                descAr: 'سبانش لاتيه ساخن بقوام غني وحلاوة متوازنة.',
+                descEn: 'Rich and creamy hot Spanish latte with balanced sweetness.',
+                image: 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=700&q=80'
+            },
+            {
+                id: 'hot-17',
+                category: 'hot',
+                nameEn: 'Saffron Latte',
+                nameAr: 'زعفران لاتيه ساخن',
+                price: '1.300 RO',
+                featured: false,
+                descAr: 'لاتيه ساخن فاخر بنكهة الزعفران الأصيل.',
+                descEn: 'Warm specialty latte infused with authentic saffron threads.',
+                image: 'https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&w=700&q=80'
+            }
+        ];
+
+        // حالة التطبيق
+        let currentLang = 'ar';
+        let currentCategory = 'all';
+        let currentViewMode = 'hybrid'; // 'hybrid' | 'cards' | 'list'
+
+        // قاموس الترجمة للواجهة
+        const translations = {
+            ar: {
+                nav_home: 'الرئيسية',
+                nav_featured: 'المختارات',
+                nav_menu: 'المنيو',
+                nav_story: 'حكاية Tinto',
+                nav_gallery: 'الأجواء',
+                nav_contact: 'الموقع والتواصل',
+                hero_badge: 'قهوة مختصة • Specialty Coffee',
+                hero_line1: 'كل كوفي يقدّم قهوة مختصة...',
+                hero_line2_pre: 'لكن',
+                hero_line2_post: 'له حكاية مختلفة.',
+                btn_explore_menu: 'استعراض المنيو',
+                btn_discover_tinto: 'اكتشف Tinto',
+                hours_title: 'أوقات العمل الرسمية:',
+                days_sun_thu: 'من الأحد - الخميس',
+                day_fri: 'الجمعة',
+                day_sat: 'السبت',
+                view_map_short: 'الموقع على الخريطة',
+                featured_title: 'مختارات Tinto المميزة',
+                featured_subtitle: 'توليفة متوازنة من أجود محاصيل القهوة المختصة، محضّرة بعناية لتمنحك مذاقاً لا يُنسى.',
+                desc_spanish: 'إسبريسو غني ممزوج بالحليب البارد ولمسة حلاوة كريمية متوازنة.',
+                desc_pistachio: 'نكهة الفستق الفاخرة مع الإسبريسو المختص وقوام الحليب المخملي.',
+                desc_cortado: 'توازن مثالي بين جرعة الإسبريسو المركزة والحليب المبخر بنعومة.',
+                desc_saffron: 'عبق الزعفران الشرقي الفاخر ممتزجاً بنعومة اللاتيه المختص.',
+                view_in_menu: 'عرض في المنيو',
+                menu_title: 'قائمة المشروبات',
+                menu_subtitle: 'جميع الأسعار بالريال العُماني (RO) • اختر طريقة العرض المناسبة لك',
+                cat_all: 'الكل (28)',
+                story_tag: 'هويتنا وفلسفتنا',
+                story_title: 'أكثر من مجرد كوب قهوة... إنها تجربة تُروى بكل تفصيل',
+                story_p1: 'في TINTO CAFE، نؤمن أن القهوة المختصة ليست مجرد مشروب يومي عابر، بل لحظة هدوء وإلهام تبدأ من رائحة التحميص المتقن وتكتمل مع أول رشفة.',
+                story_p2: 'من المشروبات الباردة المنعشة إلى الكلاسيكيات الساخنة المحضّرة بدقة، صُممت قائمتنا لتلبي ذائقة عشاق القهوة الأصيلة الباحثين عن الجودة والثبات في كل زيارة.',
+                pillar1_title: 'محاصيل مختارة',
+                pillar1_desc: 'معايير دقيقة في استخلاص الإسبريسو وتوازن النكهات.',
+                pillar2_title: 'هوية مستقلة',
+                pillar2_desc: 'أجواء دافئة تجمع بين البساطة العصرية والفخامة.',
+                pillar3_title: 'شغف التحضير',
+                pillar3_desc: 'كل كوب يُحضّر طازجاً عند الطلب وبعناية فائقة.',
+                gallery_title: 'لقطات من عالم Tinto',
+                contact_title: 'زورونا في Tinto Cafe',
+                contact_subtitle: 'يسعدنا استقبالكم وتقديم قهوتكم المفضلة طوال أيام الأسبوع.',
+                hours_card_title: 'ساعات العمل',
+                btn_google_maps: 'Google Maps',
+                location_hint: 'اضغط أدناه لفتح الموقع مباشرة عبر خرائط جوجل والحصول على الاتجاهات',
+                open_directions: 'الانتقال إلى الموقع',
+                copy_phone: 'نسخ رقم الهاتف: 77657798 968+',
+                mobile_call: 'اتصال',
+                mobile_map: 'الموقع'
+            },
+            en: {
+                nav_home: 'Home',
+                nav_featured: 'Featured',
+                nav_menu: 'Menu',
+                nav_story: 'Our Story',
+                nav_gallery: 'Gallery',
+                nav_contact: 'Location & Contact',
+                hero_badge: 'Specialty Coffee • قهوة مختصة',
+                hero_line1: 'Every Café Serves Specialty Coffee...',
+                hero_line2_pre: 'But',
+                hero_line2_post: 'Tells a Different Story.',
+                btn_explore_menu: 'Explore Menu',
+                btn_discover_tinto: 'Discover Tinto',
+                hours_title: 'Official Opening Hours:',
+                days_sun_thu: 'Sunday – Thursday',
+                day_fri: 'Friday',
+                day_sat: 'Saturday',
+                view_map_short: 'View on Map',
+                featured_title: 'Tinto Signature Selection',
+                featured_subtitle: 'A balanced craft of specialty coffee beans, brewed with care for an unforgettable taste.',
+                desc_spanish: 'Rich espresso blended with chilled milk and a velvety sweet finish.',
+                desc_pistachio: 'Premium pistachio notes fused with specialty espresso and silky milk.',
+                desc_cortado: 'An ideal balance between bold espresso and smoothly steamed milk.',
+                desc_saffron: 'Aromatic luxury saffron blended smoothly into our specialty latte.',
+                view_in_menu: 'View in Menu',
+                menu_title: 'Our Drinks Menu',
+                menu_subtitle: 'All prices in Omani Rial (RO) • Choose your preferred view',
+                cat_all: 'All (28)',
+                story_tag: 'Identity & Philosophy',
+                story_title: 'More Than Just a Cup of Coffee... A Story Told in Every Detail',
+                story_p1: 'At TINTO CAFE, we believe specialty coffee is not just a passing daily drink, but a moment of calm and inspiration that begins with precise roasting and completes with the first sip.',
+                story_p2: 'From refreshing iced drinks to carefully crafted hot classics, our menu is designed for true coffee lovers seeking quality and consistency in every visit.',
+                pillar1_title: 'Selected Beans',
+                pillar1_desc: 'Strict standards in espresso extraction and flavor balance.',
+                pillar2_title: 'Distinct Identity',
+                pillar2_desc: 'Warm atmosphere blending modern simplicity with luxury.',
+                pillar3_title: 'Crafted Fresh',
+                pillar3_desc: 'Every cup is freshly prepared to order with utmost care.',
+                gallery_title: 'Moments from Tinto',
+                contact_title: 'Visit Tinto Cafe',
+                contact_subtitle: 'We look forward to welcoming you and serving your favorite coffee all week.',
+                hours_card_title: 'Opening Hours',
+                btn_google_maps: 'Google Maps',
+                location_hint: 'Tap below to open our location directly in Google Maps for directions',
+                open_directions: 'Get Directions',
+                copy_phone: 'Copy Phone: +968 77657798',
+                mobile_call: 'Call',
+                mobile_map: 'Map'
+            }
+        };
+
+        // تبديل اللغة بين العربية والإنجليزية
+        function toggleLanguage() {
+            currentLang = currentLang === 'ar' ? 'en' : 'ar';
+            const htmlEl = document.documentElement;
+            htmlEl.lang = currentLang;
+            htmlEl.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+            
+            document.getElementById('langToggle').textContent = currentLang === 'ar' ? 'EN' : 'عربي';
+            document.getElementById('menuSearch').placeholder = currentLang === 'ar' ? 'ابحث عن مشروب...' : 'Search drinks...';
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[currentLang][key]) {
+                    el.textContent = translations[currentLang][key];
+                }
+            });
+
+            renderMenu();
+        }
+
+        // تبديل القائمة في الجوال
+        function toggleMobileDrawer() {
+            const drawer = document.getElementById('mobileDrawer');
+            drawer.classList.toggle('hidden');
+        }
+
+        // تحديد تصنيف المنيو
+        function setCategoryFilter(cat) {
+            currentCategory = cat;
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                btn.classList.remove('bg-tinto-espresso', 'text-tinto-gold', 'shadow-sm');
+                btn.classList.add('text-tinto-espresso');
+            });
+            const activeBtn = document.getElementById(`cat-${cat}`);
+            activeBtn.classList.add('bg-tinto-espresso', 'text-tinto-gold', 'shadow-sm');
+            renderMenu();
+        }
+
+        // تحديد طريقة عرض المنيو (مختلط / بطاقات / قائمة)
+        function setViewMode(mode) {
+            currentViewMode = mode;
+            document.querySelectorAll('.view-btn').forEach(btn => {
+                btn.classList.remove('bg-tinto-sand', 'text-tinto-dark');
+                btn.classList.add('text-tinto-roast');
+            });
+            const activeBtn = document.getElementById(`view-${mode}`);
+            activeBtn.classList.add('bg-tinto-sand', 'text-tinto-dark');
+            activeBtn.classList.remove('text-tinto-roast');
+            renderMenu();
+        }
+
+        // بناء وعرض المنيو الديناميكي
+        function renderMenu() {
+            const container = document.getElementById('menuContainer');
+            const query = document.getElementById('menuSearch').value.trim().toLowerCase();
+
+            // تصفية المنتجات حسب القسم والبحث
+            const filtered = menuData.filter(item => {
+                const matchesCat = currentCategory === 'all' || item.category === currentCategory;
+                const matchesQuery = !query || 
+                    item.nameEn.toLowerCase().includes(query) || 
+                    item.nameAr.includes(query);
+                return matchesCat && matchesQuery;
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-16 bg-white/60 rounded-3xl border border-tinto-sand/30">
+                        <i class="fa-solid fa-mug-hot text-3xl text-tinto-sand mb-3"></i>
+                        <p class="text-tinto-espresso font-bold">${currentLang === 'ar' ? 'لم يتم العثور على مشروب مطابق لبحثك' : 'No matching drinks found'}</p>
+                    </div>
+                `;
+                return;
+            }
+
+            // تقسيم إلى قسمين حسب المنيو الأصلي: ICED DRINKS و HOT DRINKS
+            const sections = [
+                { key: 'iced', titleEn: '“ICED DRINKS”', titleAr: 'المشروبات الباردة', icon: 'fa-snowflake' },
+                { key: 'hot', titleEn: '“HOT DRINKS”', titleAr: 'المشروبات الساخنة', icon: 'fa-fire-flame-curved' }
+            ];
+
+            let html = '';
+
+            sections.forEach(sec => {
+                const items = filtered.filter(i => i.category === sec.key);
+                if (items.length === 0) return;
+
+                html += `<div class="space-y-8">`;
+                
+                // عنوان القسم بتصميم مستوحى من ورقة المنيو الأصلية
+                html += `
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b-2 border-tinto-espresso/15 pb-4 gap-2">
+                        <div class="flex items-center gap-3">
+                            <span class="w-9 h-9 rounded-full bg-tinto-espresso text-tinto-gold flex items-center justify-center text-sm">
+                                <i class="fa-solid ${sec.icon}"></i>
+                            </span>
+                            <h3 dir="ltr" class="font-serifEn text-2xl sm:text-3xl font-bold tracking-[0.15em] text-tinto-espresso">${sec.titleEn}</h3>
+                        </div>
+                        <span class="text-xs sm:text-sm font-bold text-tinto-roast/75">${sec.titleAr} (${items.length})</span>
+                    </div>
+                `;
+
+                // تحديد العناصر التي ستظهر كبطاقات مصورة والتي ستظهر كقائمة منظمة
+                let cardItems = [];
+                let listItems = [];
+
+                if (currentViewMode === 'cards') {
+                    cardItems = items;
+                } else if (currentViewMode === 'list') {
+                    listItems = items;
+                } else {
+                    // الوضع المختلط (Hybrid): أبرز 4 مشروبات كبطاقات مصورة، والبقية في قائمة منظمة أنيقة
+                    cardItems = items.slice(0, 4);
+                    listItems = items.slice(4);
+                }
+
+                // 1. عرض البطاقات المصورة
+                if (cardItems.length > 0) {
+                    html += `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">`;
+                    cardItems.forEach(item => {
+                        const desc = currentLang === 'ar' ? item.descAr : item.descEn;
+                        html += `
+                            <div class="bg-white rounded-3xl overflow-hidden border border-tinto-sand/35 shadow-sm hover:shadow-lg transition-all duration-300 group flex flex-col">
+                                <div class="relative h-48 overflow-hidden bg-tinto-espresso">
+                                    <img src="${item.image}" alt="${item.nameEn}" loading="lazy"
+                                         onerror="this.src='https://placehold.co/600x450/231A15/E6D5B8?text=${encodeURIComponent(item.nameEn)}'"
+                                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                    <div dir="ltr" class="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-tinto-dark/85 backdrop-blur-md text-tinto-gold font-sansEn text-xs font-bold">
+                                        ${item.price}
+                                    </div>
+                                </div>
+                                <div class="p-5 flex-1 flex flex-col justify-between">
+                                    <div>
+                                        <div class="flex items-baseline justify-between gap-2">
+                                            <h4 dir="ltr" class="font-serifEn text-xl font-bold text-tinto-espresso">${item.nameEn}</h4>
+                                            <span class="text-[11px] font-medium text-tinto-roast/70">${item.nameAr}</span>
+                                        </div>
+                                        <p class="text-xs text-tinto-roast/75 mt-2 leading-relaxed">${desc}</p>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    });
+                    html += `</div>`;
+                }
+
+                // 2. عرض القائمة المنظمة (بطابع منيو Tinto الأصلي الرملي الفاخر)
+                if (listItems.length > 0) {
+                    html += `
+                        <div class="bg-[#C3B496]/35 rounded-3xl p-6 sm:p-8 border border-tinto-sand/50">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-5">
+                    `;
+                    listItems.forEach(item => {
+                        const desc = currentLang === 'ar' ? item.descAr : item.descEn;
+                        html += `
+                            <div class="flex items-center gap-4 group">
+                                <img src="${item.image}" alt="${item.nameEn}" loading="lazy"
+                                     onerror="this.src='https://placehold.co/120x120/231A15/E6D5B8?text=TINTO'"
+                                     class="w-14 h-14 rounded-2xl object-cover shrink-0 border border-tinto-espresso/15 group-hover:scale-105 transition-transform">
+                                <div class="flex-1 min-w-0">
+                                    <div class="flex items-baseline justify-between gap-2">
+                                        <h4 dir="ltr" class="font-serifEn text-lg sm:text-xl font-bold text-tinto-espresso truncate">${item.nameEn}</h4>
+                                        <div class="flex-1 menu-dot-leader mx-2 hidden sm:block"></div>
+                                        <span dir="ltr" class="font-sansEn text-sm font-bold text-tinto-espresso shrink-0">${item.price}</span>
+                                    </div>
+                                    <div class="flex items-center justify-between gap-2 mt-0.5">
+                                        <p class="text-xs text-tinto-roast/80 truncate">${desc}</p>
+                                        <span class="text-[11px] text-tinto-roast/65 shrink-0">${item.nameAr}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    });
+                    html += `</div></div>`;
+                }
+
+                html += `</div>`;
+            });
+
+            container.innerHTML = html;
+        }
+
+        // نسخ رقم الهاتف مع رسالة تأكيد
+        function copyPhoneNumber() {
+            const tempInput = document.createElement('input');
+            tempInput.value = '+96877657798';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            const toast = document.getElementById('toast');
+            toast.textContent = currentLang === 'ar' ? 'تم نسخ رقم الهاتف: +968 77657798' : 'Phone number copied: +968 77657798';
+            toast.classList.remove('opacity-0');
+            setTimeout(() => {
+                toast.classList.add('opacity-0');
+            }, 2500);
+        }
+
+        // تأثير شريط التنقل عند التمرير
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 40) {
+                navbar.classList.add('glass-dark', 'shadow-lg', 'py-3');
+                navbar.classList.remove('py-4');
+            } else {
+                navbar.classList.remove('glass-dark', 'shadow-lg', 'py-3');
+                navbar.classList.add('py-4');
+            }
+        });
+
+        // التهيئة عند تحميل الصفحة
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('year').textContent = new Date().getFullYear();
+            renderMenu();
+        });
+    </script>
+</body>
+</html>
